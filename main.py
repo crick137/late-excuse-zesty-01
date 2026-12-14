@@ -15,6 +15,9 @@ LINE = (
 
 
 def main() -> None:
+    # Guard the gate locally: a later edit to LINE must stay one sentence
+    # within the 1-160 character limit or fail loudly instead of silently.
+    assert 1 <= len(LINE) <= 160 and "\n" not in LINE
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(output_dir, exist_ok=True)
     path = os.path.join(output_dir, "entry.txt")
